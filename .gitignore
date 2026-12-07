@@ -2,3 +2,6 @@
 Thumbs.db
 node_modules/
 *.log
+.playwright-cli/
+
+*_3d_result.json

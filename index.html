@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MochiTree — Spatial Soft-Body Installation</title>
+  <title>三无Marblue的专属圣诞礼物</title>
+  <link rel="icon" href="data:," />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
   <style>
@@ -191,10 +193,10 @@
 
     .plaque-serif-title {
       font-family: var(--font-editorial);
-      font-size: 16px;
+      font-size: 12.5px;
       font-weight: 500;
       font-style: italic;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.02em;
       color: #f7f1e5;
     }
 
@@ -1396,6 +1398,31 @@
       --card-foil: rgba(248, 206, 70, 0.36);
     }
 
+    .couture-stationery[data-paper="sky"] {
+      --card-bg: linear-gradient(155deg, #f2fbff 0%, #b9dcf5 100%);
+      --card-ink: #17324a;
+    }
+
+    .couture-stationery[data-paper="lilac"] {
+      --card-bg: linear-gradient(155deg, #fbf4ff 0%, #dfc9f5 100%);
+      --card-ink: #35204a;
+    }
+
+    .couture-stationery[data-paper="coral"] {
+      --card-bg: linear-gradient(155deg, #fff4ed 0%, #f8c4a8 100%);
+      --card-ink: #4a2418;
+    }
+
+    .couture-stationery[data-paper="amber"] {
+      --card-bg: linear-gradient(155deg, #fff9e6 0%, #f4d98b 100%);
+      --card-ink: #3d2c0a;
+    }
+
+    .couture-stationery[data-paper="frost"] {
+      --card-bg: linear-gradient(155deg, #f6fbff 0%, #d7e5ef 100%);
+      --card-ink: #203846;
+    }
+
     .wax-seal-medallion {
       width: 42px;
       height: 42px;
@@ -1566,9 +1593,248 @@
         display: none;
       }
     }
+
+    /* ===== Gift intro gate & music player ===== */
+    #giftIntro {
+      position: fixed;
+      inset: 0;
+      z-index: 4000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      text-align: center;
+      color: #f7f1e5;
+      background: radial-gradient(circle at 50% 40%, rgba(35, 52, 46, 0.74), rgba(5, 8, 9, 0.95) 72%);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      transition: opacity 0.85s ease, visibility 0.85s;
+    }
+    #giftIntro.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-kicker {
+      font-size: 10.5px;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--mochi-yellow);
+      opacity: 0.86;
+    }
+    .intro-title {
+      font-family: var(--font-editorial);
+      font-size: clamp(27px, 5.4vw, 54px);
+      line-height: 1.18;
+      letter-spacing: 0.03em;
+      text-shadow: 0 0 42px rgba(230, 207, 163, 0.28);
+    }
+    .intro-title em {
+      font-style: italic;
+      color: #f2d99b;
+    }
+    .intro-sub {
+      font-size: 13.5px;
+      line-height: 1.8;
+      opacity: 0.72;
+      max-width: 460px;
+    }
+    .intro-open-btn {
+      margin-top: 10px;
+      padding: 13px 34px;
+      border: 1px solid rgba(255, 236, 190, 0.5);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f5e7cb 0%, #dfc18d 52%, #be965b 100%);
+      color: #2c2111;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      box-shadow: 0 12px 36px rgba(214, 168, 86, 0.28);
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
+    }
+    .intro-open-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 18px 44px rgba(214, 168, 86, 0.4);
+    }
+    .intro-foot {
+      margin-top: 4px;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      opacity: 0.46;
+    }
+
+    #musicPlayer {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 1500;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 302px;
+      padding: 10px 12px;
+      border-radius: 17px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      box-shadow: var(--glass-shadow);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      color: #f7f1e5;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.7s ease, transform 0.7s var(--ease-silk);
+      pointer-events: none;
+    }
+    #musicPlayer.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .mp-disc {
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      color: #2c2111;
+      background: radial-gradient(circle at 50% 50%, #f5e7cb 0 18%, #c79e63 19% 30%, #2c2111 31% 36%, #d8b77d 37% 100%);
+      box-shadow: 0 0 0 1px rgba(255, 236, 190, 0.28), 0 6px 18px rgba(0, 0, 0, 0.36);
+    }
+    #musicPlayer.playing .mp-disc {
+      animation: mpSpin 5.5s linear infinite;
+    }
+    @keyframes mpSpin {
+      to { transform: rotate(360deg); }
+    }
+    .mp-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .mp-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .mp-title {
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.32;
+      letter-spacing: 0.02em;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .mp-time {
+      flex: 0 0 auto;
+      padding-top: 1px;
+      font-size: 9.5px;
+      opacity: 0.55;
+      font-variant-numeric: tabular-nums;
+    }
+    .mp-track {
+      position: relative;
+      height: 3px;
+      margin: 7px 0 6px;
+      border-radius: 3px;
+      background: rgba(247, 241, 229, 0.18);
+      cursor: pointer;
+    }
+    .mp-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #f5e7cb, #c79e63);
+    }
+    .mp-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .mp-btn {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: rgba(247, 241, 229, 0.12);
+      color: #f7f1e5;
+      cursor: pointer;
+    }
+    .mp-btn:hover {
+      background: rgba(247, 241, 229, 0.22);
+    }
+    .mp-btn svg {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+    }
+    .mp-btn .icon-pause,
+    #musicPlayer.playing .mp-btn .icon-play {
+      display: none;
+    }
+    #musicPlayer.playing .mp-btn .icon-pause {
+      display: block;
+    }
+    #mpVolume {
+      flex: 1;
+      min-width: 0;
+      height: 3px;
+      accent-color: #dfc18d;
+      cursor: pointer;
+    }
+    @media (max-width: 680px) {
+      #musicPlayer {
+        right: 10px;
+        bottom: 10px;
+        width: 248px;
+        padding: 8px 10px;
+      }
+    }
   </style>
 </head>
 <body>
+  <!-- Gift opening gate -->
+  <div id="giftIntro" role="dialog" aria-modal="true" aria-label="三无Marblue的专属圣诞礼物">
+    <div class="intro-kicker">A GIFT FOR 三无 MARBLUE</div>
+    <div class="intro-title">三无Marblue的<br /><em>专属圣诞礼物</em></div>
+    <div class="intro-sub">愿你的生日与圣诞，都被温柔的光包围。<br />这棵树上的每一只小家伙，都在替我说句祝福。</div>
+    <button id="giftOpenBtn" class="intro-open-btn" type="button">点击开启圣诞惊喜</button>
+    <div class="intro-foot">♫ 三无MarBlue - 爱即正义（Cover 布偶乐队） · 点击后播放</div>
+  </div>
+
+  <!-- Compact music player -->
+  <div id="musicPlayer" aria-label="背景音乐播放器">
+    <div class="mp-disc" aria-hidden="true">♪</div>
+    <div class="mp-main">
+      <div class="mp-meta">
+        <span class="mp-title">三无MarBlue - 爱即正义（Cover 布偶乐队）</span>
+        <span class="mp-time" id="mpTime">0:00 / 0:00</span>
+      </div>
+      <div class="mp-track" id="mpTrack" role="slider" aria-label="播放进度" tabindex="0">
+        <div class="mp-fill" id="mpFill"></div>
+      </div>
+      <div class="mp-controls">
+        <button type="button" class="mp-btn" id="mpPlay" aria-label="播放或暂停">
+          <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z" /></svg>
+        </button>
+        <button type="button" class="mp-btn" id="mpMute" aria-label="静音">
+          <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 00-2.5-4.03v8.05A4.5 4.5 0 0016.5 12z" /></svg>
+        </button>
+        <input type="range" id="mpVolume" min="0" max="1" step="0.01" value="0.65" aria-label="音量" />
+      </div>
+    </div>
+  </div>
+  <audio id="giftAudio" src="assets/marblue_love_justice.mp3" loop preload="auto"></audio>
+
   <div id="canvasContainer"></div>
   <div id="vignetteOverlay"></div>
   <div id="filmGrainOverlay" aria-hidden="true"></div>
@@ -1595,7 +1861,7 @@
   <!-- Editorial Gallery Plaque & Live Tree Sway Telemetry -->
   <div id="editorialPlaque" role="button" tabindex="0" data-tip="轻点触发Q弹音浪 · 移动或拖拽鼠标控制树木摆动" aria-label="MochiTree Exhibition Plaque">
     <div class="plaque-top-row">
-      <span class="plaque-serif-title">MochiTree</span>
+      <span class="plaque-serif-title">三无Marblue的专属圣诞礼物</span>
       <span class="plaque-edition-tag">Atelier IV</span>
     </div>
     <div class="plaque-palette-label" id="plaquePaletteName">松烟香槟 · Pine Smoke &amp; Champagne</div>
@@ -1673,7 +1939,7 @@
         <rect x="2" y="4" width="20" height="16" rx="2.5"/>
         <path d="M22 6.5l-10 7-10-7"/>
       </svg>
-      <span class="badge-dot" id="cardCountBadge">4</span>
+      <span class="badge-dot" id="cardCountBadge">12</span>
     </button>
 
     <button id="topReadCardsBtn" class="glass-glyph-btn" type="button" aria-label="Read Notes">
@@ -1979,7 +2245,7 @@
           <button type="button" id="viewerPrevBtn" class="icon-circle-btn" aria-label="Previous">
             <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
-          <span id="viewerIndexText" style="font-size: 11px; font-variant-numeric: tabular-nums;">1/4</span>
+          <span id="viewerIndexText" style="font-size: 11px; font-variant-numeric: tabular-nums;">1/12</span>
           <button type="button" id="viewerNextBtn" class="icon-circle-btn" aria-label="Next">
             <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
@@ -2241,6 +2507,11 @@
         const sig = `${lookDx.toFixed(3)}|${lookDy.toFixed(3)}|${blinkAmt.toFixed(3)}|${mood}|${glazeKey}`;
         if (!force && sig === lastAtlasSig) return;
         lastAtlasSig = sig;
+
+        if (glazeKey !== glazeKeyApplied) {
+          glazeKeyApplied = glazeKey;
+          applyGlazeToPlushModels(glazeKey);
+        }
 
         atlasCtx.clearRect(0, 0, atlasCanvas.width, atlasCanvas.height);
 
@@ -3416,7 +3687,80 @@
         });
       }
 
-      function createMochiFrogOrnamentRig() {
+      // =========================================================================
+      // 6b. Real 3D plush models (boy + cat) — GLB templates shared by all rigs
+      // =========================================================================
+      const PLUSH_TYPES = {
+        boy: { url: 'models/boy.glb', height: 0.78, size: 1.00 },
+        cat: { url: 'models/cat.glb', height: 0.78, size: 0.62 }
+      };
+      const plushTemplates = { boy: null, cat: null };
+      const plushRigs = [];
+      let glazeKeyApplied = 'classic';
+
+      function normalizePlush(scene, targetHeight) {
+        const box = new THREE.Box3().setFromObject(scene);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const s = targetHeight / Math.max(0.001, size.y);
+        const holder = new THREE.Group();
+        scene.scale.setScalar(s);
+        scene.position.set(-center.x * s, -center.y * s, -center.z * s);
+        scene.traverse((o) => {
+          if (!o.isMesh || !o.material) return;
+          const mats = Array.isArray(o.material) ? o.material : [o.material];
+          mats.forEach((m) => {
+            if (m.color) m.userData.baseColor = m.color.clone();
+          });
+        });
+        holder.add(scene);
+        return holder;
+      }
+
+      function applyGlazeToPlushModels(key) {
+        const tint = GLAZE_TINTS[key];
+        const tintColor = tint ? new THREE.Color(tint.color) : null;
+        Object.keys(plushTemplates).forEach((k) => {
+          const tpl = plushTemplates[k];
+          if (!tpl) return;
+          tpl.traverse((o) => {
+            if (!o.isMesh || !o.material) return;
+            const mats = Array.isArray(o.material) ? o.material : [o.material];
+            mats.forEach((m) => {
+              if (!m.color || !m.userData.baseColor) return;
+              m.color.copy(m.userData.baseColor);
+              if (tintColor) m.color.lerp(tintColor, tint.alpha);
+            });
+          });
+        });
+      }
+
+      function attachPlushModel(rig) {
+        const tpl = plushTemplates[rig.plushType];
+        if (!tpl || rig.figure.children.length) return;
+        const model = tpl.clone(true);
+        const size = PLUSH_TYPES[rig.plushType].size;
+        model.scale.setScalar(size);
+        // Hang point stays fixed: crown at y=+0.03, cat scales down proportionally.
+        model.position.y = 0.03 - 0.39 * size;
+        rig.figure.add(model);
+      }
+
+      const gltfLoader = new THREE.GLTFLoader();
+      Object.keys(PLUSH_TYPES).forEach((key) => {
+        gltfLoader.load(
+          PLUSH_TYPES[key].url,
+          (gltf) => {
+            plushTemplates[key] = normalizePlush(gltf.scene, PLUSH_TYPES[key].height);
+            applyGlazeToPlushModels(glazeKeyApplied);
+            plushRigs.forEach((r) => { if (r.plushType === key) attachPlushModel(r); });
+          },
+          undefined,
+          (err) => console.error('[MochiTree] plush model load failed:', key, err)
+        );
+      });
+
+      function createMochiFrogOrnamentRig(plushType = 'boy') {
         const root = new THREE.Group();
 
         const clasp = new THREE.Mesh(claspRingGeo, goldThreadMat);
@@ -3430,10 +3774,23 @@
         const billboard = new THREE.Group();
         root.add(billboard);
 
-        const shaderMat = createMochiShaderMaterial();
-        const mesh = new THREE.Mesh(mochiQuadGeo, shaderMat);
-        billboard.add(mesh);
+        const figure = new THREE.Group();
+        billboard.add(figure);
 
+        // Uniform-compatible state object; the real 3D model is transformed in the render loop.
+        const shaderMat = {
+          uniforms: {
+            uAngleIdx: { value: 8.0 },
+            uFlipX: { value: 0.0 },
+            uSquish: { value: 0.0 },
+            uSwayPhase: { value: 0.0 },
+            uWiggleAmp: { value: 0.02 },
+            uCrownPinch: { value: 0.0 },
+            uClipTopV: { value: 0.0 }
+          }
+        };
+
+        const size = PLUSH_TYPES[plushType].size;
         const aura = new THREE.Sprite(new THREE.SpriteMaterial({
           map: warmGlowTex,
           color: 0xf8ce46,
@@ -3442,15 +3799,19 @@
           blending: THREE.AdditiveBlending,
           depthWrite: false
         }));
-        aura.position.set(0, -0.38, -0.04);
-        aura.scale.set(0.86, 0.86, 1);
+        aura.position.set(0, 0.03 - 0.78 * size, -0.04);
+        aura.scale.set(0.86 * size, 0.86 * size, 1);
         billboard.add(aura);
 
         const hitMesh = new THREE.Mesh(hitSphereGeo, hitHiddenMat);
-        hitMesh.position.y = -0.36;
+        hitMesh.scale.setScalar(size);
+        hitMesh.position.y = 0.03 - 0.78 * size;
         billboard.add(hitMesh);
 
-        return { root, billboard, mesh, shaderMat, clasp, thread, aura, hitMesh };
+        const rig = { root, billboard, figure, shaderMat, clasp, thread, aura, hitMesh, plushType };
+        plushRigs.push(rig);
+        attachPlushModel(rig);
+        return rig;
       }
 
       // =========================================================================
@@ -3522,7 +3883,7 @@
           Math.cos(theta) * (coneRadius + 0.04)
         );
 
-        const rig = createMochiFrogOrnamentRig();
+        const rig = createMochiFrogOrnamentRig(idx % 2 === 0 ? 'boy' : 'cat');
         const anchor = new THREE.Group();
         const startPos = fromNozzle ? new THREE.Vector3(0, STAR_HOME_Y + 1.02, 0.25) : hangSlot.clone();
         anchor.position.copy(startPos);
@@ -3623,7 +3984,7 @@
       hoodSprite.renderOrder = 6;
       nozzleGroup.add(hoodSprite);
 
-      const emergingRig = createMochiFrogOrnamentRig();
+      const emergingRig = createMochiFrogOrnamentRig('boy');
       emergingRig.clasp.visible = false;
       emergingRig.thread.visible = false;
       emergingRig.shaderMat.uniforms.uAngleIdx.value = 0.0; // Emerges from back like Webpage 1!
@@ -3758,10 +4119,18 @@
       const greetingCards3D = [];
       const greetingCardHits = [];
       const CARD_TEMPLATES = [
-        { to: 'To You', body: 'May your winter stay soft, bright, and unhurried.', from: '✦', paper: 'custard' },
-        { to: '♡', body: 'Starlight on the boughs, warmth on the mirror lake.', from: 'Yours', paper: 'blush' },
-        { to: 'Dear Friend', body: 'Wishing you gentle days and luminous nights ahead.', from: 'With Warmth', paper: 'mint' },
-        { to: 'Winter Solstice', body: 'Every small light gathered in the dark shines for you.', from: '✦', paper: 'velvet' }
+        { to: '三无Marblue', body: '生日快乐！愿你的声音一直亮晶晶的，像这棵树上的第一颗星。', from: '小沃克', paper: 'custard' },
+        { to: '三无Marblue', body: '圣诞快乐呀。听说冬天会偷走一点勇气，那就把你的歌单留在口袋里暖手。', from: '一棵会发光的树', paper: 'blush' },
+        { to: '三无Marblue', body: '每盏小灯都替我说了句：今天你只管开心，剩下的交给圣诞老人。', from: '你的听众', paper: 'mint' },
+        { to: '三无Marblue', body: '愿新的一岁，所有想唱的歌都刚好有人听，所有想去的远方都刚好有光。', from: '星夜来客', paper: 'velvet' },
+        { to: '三无Marblue', body: '把祝福挂高一点，这样你一抬头就能看见——生日快乐，Marblue。', from: '树梢的一只猫', paper: 'sky' },
+        { to: '三无Marblue', body: '你的声音是我冬天的被炉。愿你也被世界这样温柔地裹着。', from: '小沃克', paper: 'lilac' },
+        { to: '三无Marblue', body: '公仔们排好队了，倒计时三、二、一：祝你生日快乐，也祝你今晚睡个好觉。', from: '羊角少年', paper: 'coral' },
+        { to: '三无Marblue', body: '愿你每次开口，风都安静下来；愿你每次收工，都有热乎乎的惊喜等着你。', from: '湖边的回声', paper: 'amber' },
+        { to: '三无Marblue', body: '这一年辛苦啦。把烦恼交给雪，把好心情留给自己。圣诞快乐！', from: '一只三花猫', paper: 'frost' },
+        { to: '三无Marblue', body: '如果快乐有颜色，那应该是今晚这棵树——金的、粉的、蓝的，全是你的。', from: '小沃克', paper: 'sky' },
+        { to: '三无Marblue', body: '新一岁，愿你依然自由、依然热闹、依然唱着自己喜欢的歌。', from: '星光收藏家', paper: 'mint' },
+        { to: '三无Marblue', body: '这封信没有署名也没关系，你只要知道：有人在很远的地方，认真地祝你生日快乐。', from: '✦', paper: 'lilac' }
       ];
 
       function loadUserCards() {
@@ -3782,6 +4151,79 @@
         } catch (_) {}
       }
 
+      const envelopeTextureCache = new Map();
+      function makeEnvelopeTexture(hex, seed) {
+        const key = `${hex}|${seed}`;
+        if (envelopeTextureCache.has(key)) return envelopeTextureCache.get(key);
+        const cvs = document.createElement('canvas');
+        cvs.width = cvs.height = 256;
+        const ctx = cvs.getContext('2d');
+        const col = new THREE.Color(hex);
+        const rgb = `${Math.round(col.r * 255)},${Math.round(col.g * 255)},${Math.round(col.b * 255)}`;
+        ctx.fillStyle = `rgb(${rgb})`;
+        ctx.fillRect(0, 0, 256, 256);
+
+        // Fine paper fibres: short translucent strokes, deterministic per envelope.
+        let s = seed * 9176 + 31;
+        const rand = () => ((s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+        for (let i = 0; i < 1100; i++) {
+          const x = rand() * 256;
+          const y = rand() * 256;
+          const len = 2 + rand() * 9;
+          const light = rand() > 0.45;
+          ctx.strokeStyle = light ? 'rgba(255,255,255,0.055)' : 'rgba(0,0,0,0.035)';
+          ctx.lineWidth = rand() > 0.8 ? 1.1 : 0.6;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + len * (rand() > 0.5 ? 1 : -1), y + len * 0.35);
+          ctx.stroke();
+        }
+
+        // Very faint laid-paper hatching.
+        ctx.strokeStyle = 'rgba(255,255,255,0.028)';
+        ctx.lineWidth = 1;
+        for (let i = -256; i < 512; i += 11) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i + 256, 256);
+          ctx.stroke();
+        }
+
+        // Gentle edge vignette + embossed inner frame.
+        const vg = ctx.createRadialGradient(128, 118, 30, 128, 128, 176);
+        vg.addColorStop(0, 'rgba(255,255,255,0.05)');
+        vg.addColorStop(1, 'rgba(0,0,0,0.10)');
+        ctx.fillStyle = vg;
+        ctx.fillRect(0, 0, 256, 256);
+        ctx.strokeStyle = 'rgba(255,255,255,0.20)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(9, 9, 238, 238);
+        ctx.strokeStyle = 'rgba(0,0,0,0.07)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(12, 12, 232, 232);
+
+        const tex = new THREE.CanvasTexture(cvs);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.anisotropy = 4;
+        envelopeTextureCache.set(key, tex);
+        return tex;
+      }
+
+      function makeWaxStar() {
+        const shape = new THREE.Shape();
+        for (let i = 0; i < 10; i++) {
+          const a = -Math.PI / 2 + i * Math.PI / 5;
+          const r = i % 2 === 0 ? 0.0105 : 0.0046;
+          const x = Math.cos(a) * r;
+          const y = Math.sin(a) * r;
+          if (i === 0) shape.moveTo(x, y);
+          else shape.lineTo(x, y);
+        }
+        shape.closePath();
+        return new THREE.ShapeGeometry(shape);
+      }
+      const waxStarGeo = makeWaxStar();
+
       function create3DHangingGreetingCard(data) {
         const idx = greetingCards3D.length;
         const hNorm = 0.18 + ((idx * 0.19) % 0.66);
@@ -3791,24 +4233,72 @@
         anchor.position.copy(slot);
         treeGroup.add(anchor);
 
-        const envColor = data.paper === 'blush' ? 0xffd6e4 : (data.paper === 'mint' ? 0xd2f5e0 : (data.paper === 'velvet' ? 0x352952 : 0xfff0b3));
-        const envMesh = new THREE.Mesh(
-          new THREE.BoxGeometry(0.32, 0.22, 0.022),
-          new THREE.MeshStandardMaterial({ color: envColor, roughness: 0.35, metalness: 0.12 })
+        const ENV_COLORS = {
+          custard: 0xf6e7b4, blush: 0xefb6c9, mint: 0xa9d9bd, velvet: 0x403156,
+          sky: 0x9fcae8, lilac: 0xc4aadd, coral: 0xeda184, amber: 0xe8c46a, frost: 0xbcd5e2
+        };
+        const envColor = ENV_COLORS[data.paper] || ENV_COLORS.custard;
+        const paperTex = makeEnvelopeTexture(envColor, idx + 1);
+
+        // Slim foil rim behind the paper so the edge catches the light.
+        const goldTrim = new THREE.Mesh(
+          new THREE.BoxGeometry(0.212, 0.152, 0.008),
+          new THREE.MeshStandardMaterial({ color: 0xe4c178, metalness: 0.72, roughness: 0.26 })
         );
-        envMesh.position.y = -0.14;
+        goldTrim.position.set(0, -0.10, -0.003);
+        anchor.add(goldTrim);
+
+        const envMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(0.20, 0.14, 0.012),
+          new THREE.MeshStandardMaterial({ map: paperTex, roughness: 0.72, metalness: 0.04 })
+        );
+        envMesh.position.y = -0.10;
         anchor.add(envMesh);
 
+        // Folded triangular flap, a slightly deeper shade of the same paper.
+        const flapGeo = new THREE.BufferGeometry();
+        flapGeo.setAttribute('position', new THREE.Float32BufferAttribute([
+          -0.099, 0.069, 0.009, 0.099, 0.069, 0.009, 0, -0.004, 0.009
+        ], 3));
+        flapGeo.computeVertexNormals();
+        const flap = new THREE.Mesh(
+          flapGeo,
+          new THREE.MeshStandardMaterial({
+            map: paperTex,
+            color: 0xd0d0d0,
+            roughness: 0.78,
+            metalness: 0.03,
+            side: THREE.DoubleSide
+          })
+        );
+        flap.position.y = -0.10;
+        anchor.add(flap);
+
+        // Wax seal: domed blob, darker rim, and a gold embossed star.
+        const waxGroup = new THREE.Group();
+        waxGroup.position.set(0, -0.10, 0.014);
+        anchor.add(waxGroup);
         const waxDot = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.038, 0.038, 0.028, 12),
-          new THREE.MeshStandardMaterial({ color: 0xec9e38, roughness: 0.28 })
+          new THREE.CylinderGeometry(0.024, 0.027, 0.012, 14),
+          new THREE.MeshStandardMaterial({ color: 0xa1352d, roughness: 0.34, metalness: 0.08 })
         );
         waxDot.rotation.x = Math.PI * 0.5;
-        waxDot.position.set(0, -0.14, 0.013);
-        anchor.add(waxDot);
+        waxGroup.add(waxDot);
+        const waxRim = new THREE.Mesh(
+          new THREE.TorusGeometry(0.0215, 0.0028, 6, 18),
+          new THREE.MeshStandardMaterial({ color: 0x78211d, roughness: 0.42 })
+        );
+        waxRim.position.z = 0.007;
+        waxGroup.add(waxRim);
+        const waxStar = new THREE.Mesh(
+          waxStarGeo,
+          new THREE.MeshBasicMaterial({ color: 0xf0c879, side: THREE.DoubleSide })
+        );
+        waxStar.position.z = 0.009;
+        waxGroup.add(waxStar);
 
-        const hit = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 8), hitHiddenMat);
-        hit.position.y = -0.14;
+        const hit = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 8), hitHiddenMat);
+        hit.position.y = -0.10;
         anchor.add(hit);
 
         const entry = { index: idx, data, anchor, treeSlot: slot };
@@ -4166,6 +4656,8 @@
           emergingRig.root.position.set(0, -0.05 - sliceLocalY * 1.08, 0);
           emergingRig.shaderMat.uniforms.uCrownPinch.value = Math.sin(p * Math.PI) * 0.85;
           emergingRig.shaderMat.uniforms.uClipTopV.value = clipV;
+          const grow = 1.0 - clipV;
+          emergingRig.figure.scale.set(1, Math.max(0.02, grow), 1);
         } else {
           emergingRig.root.scale.setScalar(0.001);
         }
@@ -5811,23 +6303,21 @@
           const worldBillboardYaw = Math.atan2(vx, vz);
           const idleRoll = Math.sin(elapsed * (1.3 + state.wiggleTempo) + m.wavePhase) * 0.045;
           const organicRoll = (state.nailongPose === 'hang' && nonTree < 0.3) ? Math.sin(i * 2.1) * 0.05 : 0;
-          m.rig.billboard.rotation.set(0, worldBillboardYaw - state.yaw, m.angZ + idleRoll + organicRoll);
-
           const localOutYaw = Math.atan2(m.curPos.x, m.curPos.z) + (inPartySeat && state.gatherBlend > 0.5 ? Math.PI : 0);
-          const frogWorldYaw = localOutYaw + state.yaw + m.spinAngle;
-          const fx = Math.sin(frogWorldYaw);
-          const fz = Math.cos(frogWorldYaw);
-
-          const dotFV = clamp(fx * vx + fz * vz, -1, 1);
-          const dotFRight = fx * vz - fz * vx;
-          const angleDeg = Math.acos(clamp(-dotFV, -1, 1)) * (180 / Math.PI);
+          // Real 3D: face outward from the tree so orbiting reveals true sides;
+          // only dragged pieces snap to face the camera.
+          const faceYaw = m.isDragged ? worldBillboardYaw - state.yaw : localOutYaw + m.spinAngle;
+          m.rig.billboard.rotation.set(0, faceYaw, m.angZ + idleRoll + organicRoll);
 
           const u = m.rig.shaderMat.uniforms;
-          u.uAngleIdx.value = clamp(angleDeg / 22.5, 0.0, 8.0);
-          u.uFlipX.value = dotFRight < 0 ? 1.0 : 0.0;
           u.uSquish.value = m.squish + Math.sin(elapsed * 2.2 + m.wavePhase) * 0.035;
           u.uSwayPhase.value = elapsed * wiggleFreq + m.wavePhase;
           u.uWiggleAmp.value = 0.015 + state.wiggleTempo * 0.024 + Math.abs(m.velZ) * 0.012;
+
+          // Volume-preserving squish applied to the actual 3D mesh.
+          const stretchY = clamp(1.0 + u.uSquish.value * 0.34, 0.64, 1.42);
+          const squashXZ = 1.0 / Math.sqrt(stretchY);
+          m.rig.figure.scale.set(squashXZ, stretchY, squashXZ);
 
           if (m.mirrorSprite) {
             m.mirrorSprite.position.set(m.curPos.x, m.curPos.y * 0.72, m.curPos.z);
@@ -5922,6 +6412,88 @@
 
         renderer.render(scene, camera);
       }
+
+      // =========================================================================
+      // Gift music player — user-provided track
+      // =========================================================================
+      const giftIntro = document.getElementById('giftIntro');
+      const giftOpenBtn = document.getElementById('giftOpenBtn');
+      const musicPlayer = document.getElementById('musicPlayer');
+      const giftAudio = document.getElementById('giftAudio');
+      const mpPlay = document.getElementById('mpPlay');
+      const mpMute = document.getElementById('mpMute');
+      const mpVolume = document.getElementById('mpVolume');
+      const mpTrack = document.getElementById('mpTrack');
+      const mpFill = document.getElementById('mpFill');
+      const mpTime = document.getElementById('mpTime');
+
+      giftAudio.volume = Number(mpVolume.value);
+
+      function formatMusicTime(sec) {
+        if (!isFinite(sec)) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${String(s).padStart(2, '0')}`;
+      }
+
+      function syncMusicUI() {
+        const dur = giftAudio.duration || 0;
+        const cur = giftAudio.currentTime || 0;
+        mpFill.style.width = `${dur ? clamp(cur / dur, 0, 1) * 100 : 0}%`;
+        mpTime.textContent = `${formatMusicTime(cur)} / ${formatMusicTime(dur)}`;
+        musicPlayer.classList.toggle('playing', !giftAudio.paused && !giftAudio.ended);
+      }
+
+      function playGiftMusic() {
+        SoundEngine.unlockAndEnable();
+        giftAudio.play().then(syncMusicUI).catch(() => { syncMusicUI(); });
+      }
+
+      function openGift() {
+        giftIntro.classList.add('hidden');
+        musicPlayer.classList.add('visible');
+        playGiftMusic();
+      }
+
+      giftOpenBtn.addEventListener('click', openGift);
+      mpPlay.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (giftAudio.paused) playGiftMusic();
+        else giftAudio.pause();
+        syncMusicUI();
+      });
+      mpMute.addEventListener('click', (e) => {
+        e.stopPropagation();
+        giftAudio.muted = !giftAudio.muted;
+        musicPlayer.classList.toggle('muted', giftAudio.muted);
+        mpMute.style.opacity = giftAudio.muted ? '0.42' : '1';
+      });
+      mpVolume.addEventListener('input', (e) => {
+        e.stopPropagation();
+        giftAudio.volume = Number(e.target.value);
+        if (giftAudio.volume > 0 && giftAudio.muted) {
+          giftAudio.muted = false;
+          mpMute.style.opacity = '1';
+        }
+      });
+      mpTrack.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!giftAudio.duration) return;
+        const rect = mpTrack.getBoundingClientRect();
+        giftAudio.currentTime = clamp((e.clientX - rect.left) / rect.width, 0, 1) * giftAudio.duration;
+        syncMusicUI();
+      });
+      mpTrack.addEventListener('keydown', (e) => {
+        if (!giftAudio.duration) return;
+        if (e.key === 'ArrowRight') giftAudio.currentTime = Math.min(giftAudio.duration, giftAudio.currentTime + 5);
+        if (e.key === 'ArrowLeft') giftAudio.currentTime = Math.max(0, giftAudio.currentTime - 5);
+        syncMusicUI();
+      });
+      giftAudio.addEventListener('timeupdate', syncMusicUI);
+      giftAudio.addEventListener('loadedmetadata', syncMusicUI);
+      giftAudio.addEventListener('play', syncMusicUI);
+      giftAudio.addEventListener('pause', syncMusicUI);
+      syncMusicUI();
 
       animate();
       setTimeout(pulseAura, 350);
